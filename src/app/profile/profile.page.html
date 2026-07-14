@@ -1,0 +1,167 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar color="transparent">
+
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/product"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>Edit Profile</ion-title>
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="profile-page">
+
+  <div class="profile-card">
+
+    <!-- ================= Profile Image ================= -->
+
+    <div class="profile-image-section">
+
+      <div class="image-wrapper">
+
+        <img
+          [src]="previewImage ? previewImage : 'assets/images/profile.png'"
+          class="profile-image">
+
+        <div
+          class="camera-btn"
+          (click)="fileInput.click()">
+
+          <ion-icon name="camera"></ion-icon>
+
+        </div>
+
+      </div>
+
+      <input
+        type="file"
+        hidden
+        accept="image/*"
+        #fileInput
+        (change)="onFileSelected($event)">
+
+      <h2>{{name || 'Your Name'}}</h2>
+
+      <p>{{email || 'example@gmail.com'}}</p>
+
+    </div>
+
+    <!-- ================= Name ================= -->
+
+    <ion-item class="custom-item">
+
+      <ion-icon
+        slot="start"
+        name="person-outline">
+      </ion-icon>
+
+      <ion-input
+        placeholder="Full Name"
+        [(ngModel)]="name">
+      </ion-input>
+
+    </ion-item>
+
+    <!-- ================= Email ================= -->
+
+    <ion-item class="custom-item">
+
+      <ion-icon
+        slot="start"
+        name="mail-outline">
+      </ion-icon>
+
+      <ion-input
+        type="email"
+        placeholder="Email"
+        [(ngModel)]="email">
+      </ion-input>
+
+    </ion-item>
+
+    <!-- ================= Phone ================= -->
+
+    <ion-item class="custom-item">
+
+      <ion-icon
+        slot="start"
+        name="call-outline">
+      </ion-icon>
+
+      <ion-input
+        type="tel"
+        placeholder="Phone Number"
+        [(ngModel)]="phone">
+      </ion-input>
+
+    </ion-item>
+
+    <!-- ================= Address ================= -->
+
+    <ion-item class="custom-item">
+
+      <ion-icon
+        slot="start"
+        name="location-outline">
+      </ion-icon>
+
+      <ion-textarea
+
+        autoGrow="true"
+
+        placeholder="Address"
+
+        [(ngModel)]="address">
+
+      </ion-textarea>
+
+    </ion-item>
+
+    
+
+    
+
+    <!-- ================= Buttons ================= -->
+
+    <ion-button
+
+      expand="block"
+
+      class="save-btn"
+
+      color="success"
+
+      (click)="saveProfile()">
+
+      <ion-icon
+        slot="start"
+        name="save-outline">
+      </ion-icon>
+
+      Save Changes
+
+    </ion-button>
+
+    <ion-button
+
+      expand="block"
+
+      fill="outline"
+
+      color="light"
+
+      routerLink="/product">
+
+      <ion-icon
+        slot="start"
+        name="arrow-back-outline">
+      </ion-icon>
+
+      Back to Shop
+
+    </ion-button>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,141 @@
+<app-navbar></app-navbar>
+
+<ion-content class="page-bg">
+
+  <!-- Product List -->
+  <div *ngIf="product || cartItems.length > 0" class="product-grid">
+
+    <!-- Single Product -->
+    <div *ngIf="product" class="product-card">
+      <img [src]="product.image" class="product-img">
+
+      <h2>{{ product.name }}</h2>
+
+      <p class="price">₹{{ product.price }}</p>
+
+      <p class="qty">Quantity : {{ product.qty }}</p>
+    </div>
+
+    <!-- Cart Products -->
+    <div
+      class="product-card"
+      *ngFor="let item of cartItems">
+
+      <img [src]="item.image" class="product-img">
+
+      <h2>{{ item.name }}</h2>
+
+      <p class="price">₹{{ item.price }}</p>
+
+      <p class="qty">Quantity : {{ item.qty }}</p>
+
+    </div>
+
+  </div>
+
+  <!-- Order Summary -->
+  <ion-card class="summary-card">
+
+    <ion-card-header>
+
+      <ion-card-title>
+        Order Summary
+      </ion-card-title>
+
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <div class="summary-row">
+
+        <span>Total Amount</span>
+
+        <span class="total-price">
+          ₹{{ total }}
+        </span>
+
+      </div>
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <!-- Delivery Details -->
+  <ion-card class="form-card">
+
+    <ion-card-header>
+
+      <ion-card-title>
+        Delivery Details
+      </ion-card-title>
+
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-item>
+        <ion-label position="stacked">Full Name</ion-label>
+        <ion-input [(ngModel)]="order.name"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Phone Number</ion-label>
+        <ion-input type="tel" [(ngModel)]="order.phone"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Delivery Address</ion-label>
+        <ion-textarea rows="4"
+          [(ngModel)]="order.address">
+        </ion-textarea>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Pincode</ion-label>
+        <ion-input
+          type="number"
+          [(ngModel)]="order.pincode">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+
+        <ion-label>Payment</ion-label>
+
+        <ion-select [(ngModel)]="order.payment">
+
+          <ion-select-option value="Cash on Delivery">
+            Cash on Delivery
+          </ion-select-option>
+
+          <ion-select-option value="UPI">
+            UPI
+          </ion-select-option>
+
+          <ion-select-option value="Card">
+            Debit / Credit Card
+          </ion-select-option>
+
+        </ion-select>
+
+      </ion-item>
+
+    </ion-card-content>
+
+  </ion-card>
+
+  <div class="btn-area">
+
+    <ion-button
+    expand="block"
+      class="place-order-btn"
+      color="success"
+      (click)="placeOrder()">
+
+      Place Order
+
+    </ion-button>
+
+  </div>
+
+</ion-content>

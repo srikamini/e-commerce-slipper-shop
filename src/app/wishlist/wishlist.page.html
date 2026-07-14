@@ -1,0 +1,93 @@
+<app-navbar></app-navbar>
+
+<ion-content class="page-bg ion-padding">
+
+  <div *ngIf="wishlistItems.length == 0" class="empty">
+
+    <ion-icon
+      name="heart-dislike-outline"
+      class="empty-icon">
+    </ion-icon>
+
+    <h2>Your Wishlist is Empty</h2>
+
+    <p>Add your favourite slippers here.</p>
+
+    <ion-button
+      routerLink="/product"
+      color="light">
+
+      Continue Shopping
+
+    </ion-button>
+
+  </div>
+
+  <div
+    class="product-grid"
+    *ngIf="wishlistItems.length > 0">
+
+    <div
+      class="product-card"
+      *ngFor="let item of wishlistItems">
+
+      <span class="badge">
+        Favourite
+      </span>
+
+      <img
+        [src]="item.image"
+        class="product-img">
+
+      <h3>{{item.name}}</h3>
+
+      <div class="rating">
+
+        ⭐⭐⭐⭐⭐
+
+      </div>
+
+      <p class="price">
+
+        ₹{{item.price}}
+
+      </p>
+
+      <div class="btn-group">
+
+        <ion-button
+          expand="block"
+          color="success"
+          (click)="moveToCart(item)">
+
+          <ion-icon
+            slot="start"
+            name="cart-outline">
+          </ion-icon>
+
+          Move To Cart
+
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="outline"
+          color="danger"
+          (click)="removeItem(item)">
+
+          <ion-icon
+            slot="start"
+            name="trash-outline">
+          </ion-icon>
+
+          Remove
+
+        </ion-button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

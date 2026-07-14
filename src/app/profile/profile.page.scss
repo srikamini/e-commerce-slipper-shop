@@ -1,0 +1,123 @@
+.profile-page {
+  --background: linear-gradient(135deg, #2b1055, #5b2c83);
+}
+
+ion-toolbar {
+  --background: transparent;
+  --color: white;
+}
+
+.profile-card {
+  width: 92%;
+  max-width: 430px;
+  margin: 30px auto;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+}
+
+.profile-image-section {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: auto;
+}
+
+.profile-image {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 5px solid #ffffff;
+  box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+
+.camera-btn {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #5b2c83;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,.3);
+}
+
+.camera-btn ion-icon {
+  font-size: 20px;
+}
+
+.profile-image-section h2 {
+  margin-top: 15px;
+  margin-bottom: 5px;
+  color: #2b1055;
+  font-weight: 700;
+}
+
+.profile-image-section p {
+  color: #777;
+  font-size: 14px;
+}
+
+.custom-item {
+  margin-bottom: 15px;
+  border-radius: 15px;
+  --background: #f6f6f6;
+  --padding-start: 12px;
+  --inner-padding-end: 10px;
+  --border-color: transparent;
+}
+
+.custom-item ion-icon {
+  color: #5b2c83;
+  font-size: 22px;
+}
+
+ion-input,
+ion-textarea {
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+}
+
+.save-btn {
+  margin-top: 25px;
+  --border-radius: 15px;
+  height: 50px;
+  font-weight: 600;
+}
+
+ion-button[fill="outline"] {
+  margin-top: 12px;
+  --border-radius: 15px;
+  height: 50px;
+}
+
+@media (max-width: 480px) {
+
+  .profile-card {
+    width: 95%;
+    padding: 20px;
+  }
+
+  .profile-image,
+  .image-wrapper {
+    width: 120px;
+    height: 120px;
+  }
+
+  .profile-image {
+    border-width: 4px;
+  }
+
+}

@@ -1,0 +1,149 @@
+<app-navbar></app-navbar>
+
+<ion-content [fullscreen]="true" class="page-bg">
+
+  <!-- Banner -->
+  <div class="banner-container">
+    <img src="assets/images/banner7.png" alt="Banner">
+  </div>
+
+  <!-- Search -->
+  <div class="search-category-container">
+
+    <ion-searchbar
+      [(ngModel)]="searchText"
+      placeholder="Search products..."
+      animated="true"
+      class="compact-search">
+    </ion-searchbar>
+
+    <!-- Categories -->
+    <div class="category-row">
+
+      <ion-chip
+        *ngFor="let category of categories"
+        [color]="selectedCategory === category ? 'primary' : 'light'"
+        (click)="selectCategory(category)">
+
+        <ion-label>{{ category }}</ion-label>
+
+      </ion-chip>
+
+    </div>
+
+  </div>
+
+  <!-- Section Title -->
+
+  <h2 class="section-title">
+
+    <ng-container [ngSwitch]="selectedCategory">
+
+      <span *ngSwitchCase="'Men'">Men Collection</span>
+
+      <span *ngSwitchCase="'Women'">Women Collection</span>
+
+      <span *ngSwitchCase="'Kids'">Kids Collection</span>
+
+      <span *ngSwitchDefault>All Products</span>
+
+    </ng-container>
+
+  </h2>
+
+  <!-- Product Grid -->
+
+  <div class="product-grid">
+
+    <div
+      class="product-card"
+      *ngFor="let item of displayedProducts">
+
+      <!-- Offer -->
+
+      <span class="badge">
+        20% OFF
+      </span>
+
+      <!-- Wishlist -->
+       <ion-icon
+  [name]="wishlistService.isInWishlist(item.name) ? 'heart' : 'heart-outline'"
+  color="danger"
+  class="wishlist"
+  (click)="toggleWishlist(item)">
+</ion-icon>
+
+      
+
+      <!-- Product Image -->
+
+      <img
+        [src]="item.image"
+        [alt]="item.name">
+
+      <!-- Product Name -->
+
+      <h3>{{ item.name }}</h3>
+
+      <!-- Rating -->
+
+      <div class="rating">
+
+        <ion-icon name="star"></ion-icon>
+        <ion-icon name="star"></ion-icon>
+        <ion-icon name="star"></ion-icon>
+        <ion-icon name="star"></ion-icon>
+        <ion-icon name="star-half"></ion-icon>
+
+        <span>4.8</span>
+
+      </div>
+
+      <!-- Price -->
+
+      <p class="price">
+
+        ₹{{ item.price }}
+
+        <span class="old-price">
+          ₹{{ item.price + 300 }}
+        </span>
+
+      </p>
+
+      <!-- Delivery -->
+
+      <p class="delivery">
+
+        🚚 Free Delivery
+
+      </p>
+
+      <!-- Buttons -->
+
+      <div class="btn-group">
+
+        <ion-button
+          size="small"
+          expand="block"
+          fill="outline"
+          color="primary"
+          (click)="addToCart(item)">
+
+          <ion-icon
+            slot="start"
+            name="cart-outline">
+          </ion-icon>
+
+          Add To Cart
+
+        </ion-button>
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+</ion-content>

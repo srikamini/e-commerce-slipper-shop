@@ -1,0 +1,61 @@
+<ion-content>
+
+  <div class="login-container">
+
+    <div class="login-form">
+
+      <h2>LOGIN</h2>
+
+      <!-- Email -->
+      <ion-item>
+        <ion-input
+          #emailInput
+          type="email"
+          placeholder="Email"
+          [(ngModel)]="email">
+        </ion-input>
+      </ion-item>
+
+      <ion-text color="danger" *ngIf="emailError">
+        <small>{{ emailError }}</small>
+      </ion-text>
+
+      <br>
+
+      <!-- Password -->
+      <ion-item>
+        <ion-input
+          #passwordInput
+          type="password"
+          placeholder="Password"
+          [(ngModel)]="password">
+        </ion-input>
+      </ion-item>
+
+      <ion-text color="danger" *ngIf="passwordError">
+        <small>{{ passwordError }}</small>
+      </ion-text>
+
+      <br>
+
+      <!-- Login Button -->
+      <ion-button
+        expand="block"
+        (click)="login()">
+        Login
+      </ion-button>
+
+      <!-- Register Button -->
+      <ion-button
+        expand="block"
+        fill="outline"
+        style="--color:white; --border-color:white;"
+        routerLink="/register">
+        Create New Account
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,53 @@
+<ion-content>
+
+  <div class="register-container">
+
+    <div class="register-form">
+
+      <h2>REGISTER</h2>
+
+      <ion-item>
+        <ion-input
+          #usernameInput
+          placeholder="Username"
+          [(ngModel)]="username">
+        </ion-input>
+      </ion-item>
+
+      <br>
+
+      <ion-item>
+        <ion-input
+          placeholder="Email"
+          [(ngModel)]="email">
+        </ion-input>
+      </ion-item>
+
+      <br>
+
+      <ion-item>
+        <ion-input
+          type="password"
+          placeholder="Password"
+          [(ngModel)]="password">
+        </ion-input>
+      </ion-item>
+
+      <br>
+
+      <ion-button expand="block" (click)="register()">
+        Register
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="outline" style="--color:white; --border-color:white;"
+        (click)="goToLogin()">
+        Already Have Account? Login
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>

@@ -1,0 +1,163 @@
+/* ===========================
+   BUY PAGE BACKGROUND
+=========================== */
+
+.page-bg{
+  --background: linear-gradient(
+    135deg,
+    #6a1b9a 0%,
+    #8e24aa 50%,
+    #ba68c8 100%
+  );
+}
+
+
+/* ===========================
+   PRODUCT GRID
+=========================== */
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,280px));
+  justify-content:center;
+  gap:25px;
+  padding:25px;
+}
+
+
+/* ===========================
+   PRODUCT CARD
+=========================== */
+
+.product-card{
+
+  background:#ffffff;
+
+  border-radius:18px;
+
+  padding:20px;
+
+  text-align:center;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+  align-items:center;
+
+  box-shadow:0 8px 20px rgba(0,0,0,.15);
+
+  transition:.3s;
+
+}
+
+.product-card:hover{
+
+  transform:translateY(-6px);
+
+}
+
+
+/* ===========================
+   PRODUCT IMAGE
+=========================== */
+
+.product-img{
+
+  width:150px;
+
+  height:150px;
+
+  object-fit:contain;
+
+  display:block;
+
+  margin:0 auto 15px auto;
+
+}
+
+
+/* ===========================
+   PRODUCT NAME
+=========================== */
+
+.product-card h2{
+
+  font-size:21px;
+
+  font-weight:700;
+
+  margin:8px 0;
+
+  color:#333;
+
+}
+
+
+/* ===========================
+   PRICE
+=========================== */
+
+.price{
+
+  color:#7b1fa2;
+
+  font-size:24px;
+
+  font-weight:bold;
+
+}
+
+
+/* ===========================
+   QUANTITY
+=========================== */
+
+.product-card p{
+
+  margin:6px 0;
+
+  color:#555;
+
+  font-size:16px;
+
+}
+
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:992px){
+
+.product-grid{
+
+grid-template-columns:repeat(2,250px);
+
+justify-content:center;
+
+}
+
+}
+
+@media(max-width:576px){
+
+.product-grid{
+
+grid-template-columns:1fr;
+
+padding:15px;
+
+}
+
+.product-card{
+
+max-width:300px;
+
+margin:auto;
+
+}
+
+}

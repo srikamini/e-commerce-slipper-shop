@@ -1,0 +1,60 @@
+ion-content{
+  --background: linear-gradient(135deg,#5b2c83,#2b1055);
+}
+
+.register-container{
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.register-form{
+  width:100%;
+  max-width:360px;
+  padding:30px;
+  background:rgba(255,255,255,0.12);
+  backdrop-filter:blur(12px);
+  border-radius:20px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+}
+
+.register-form h2{
+  text-align:center;
+  color:white;
+  margin-bottom:25px;
+}
+
+/* Violet Input Boxes */
+ion-item{
+  --background:#7B2CBF;
+  --border-radius:12px;
+  --padding-start:12px;
+  margin-bottom:18px;
+  border-radius:12px;
+}
+
+ion-input{
+  --color:white;
+  --placeholder-color:#e8d9ff;
+}
+
+/* Pink Register Button */
+ion-button:first-of-type{
+  --background:#ff4da6;
+  --border-radius:12px;
+  height:50px;
+  font-weight:bold;
+  font-size:16px;
+}
+
+/* Login Button */
+ion-button:last-of-type{
+  --background:transparent;
+  --border-color:white;
+  --color:white;
+  --border-radius:12px;
+  height:50px;
+  margin-top:10px;
+}

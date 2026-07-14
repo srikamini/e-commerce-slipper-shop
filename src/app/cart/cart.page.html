@@ -1,0 +1,50 @@
+<app-navbar></app-navbar>
+<ion-content class="cart-page">
+  <div class="cart-grid">
+
+  <div class="cart-card" *ngFor="let item of cartItems; let i=index">
+
+    <img [src]="item.image" class="product-img">
+
+    <h3>{{item.name}}</h3>
+
+    <p class="price">₹{{item.price}}</p>
+
+    <div class="qty">
+      <ion-button fill="outline" size="small" (click)="decreaseQty(i)">-</ion-button>
+
+      <span>{{item.qty}}</span>
+
+      <ion-button fill="outline" size="small" (click)="increaseQty(i)">+</ion-button>
+    </div>
+
+    <div class="btn-group">
+      <ion-button color="danger" (click)="remove(i)">
+        Remove
+      </ion-button>
+
+      <ion-button color="success" (click)="buyNow(item)">
+        Buy
+      </ion-button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 👇 இது ngFor-க்கு வெளியே இருக்கணும் -->
+<div class="total-box" *ngIf="cartItems.length">
+
+  <ion-button
+    expand="block"
+    class="checkout-btn"
+    (click)="checkout()">
+    Buy
+  </ion-button>
+
+  <h2 class="total-text">
+    Total Amount : ₹{{ total }}
+  </h2>
+
+</div>
+</ion-content>
